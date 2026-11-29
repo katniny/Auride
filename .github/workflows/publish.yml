@@ -279,14 +279,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auride-windows-intel-msi
-          path: ./apps/src-tauri/target/release/bundle/msi/Auride-Setup.msi
+          path: ./apps/src-tauri/target/release/bundle/msi/auride-windows-x86_64.msi
           if-no-files-found: error
       
       - name: Upload Windows NSIS
         uses: actions/upload-artifact@v4
         with:
           name: auride-windows-intel-nsis
-          path: ./apps/src-tauri/target/release/bundle/nsis/Auride-Setup.exe
+          path: ./apps/src-tauri/target/release/bundle/nsis/auride-windows-x86_64.exe
           if-no-files-found: error
   
   build-linux-intel:
@@ -399,7 +399,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auride-macos-arm-dmg
-          path: ./apps/src-tauri/target/release/bundle/dmg/Auride.dmg
+          path: ./apps/src-tauri/target/release/bundle/dmg/auride-macos-arm64.dmg
           if-no-files-found: error
 
   release:
