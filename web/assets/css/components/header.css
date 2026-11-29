@@ -126,3 +126,9 @@ header .hamburgerMenu:focus i {
         display: inline-block;
     }
 }
+
+/* search bar */
+header #searchBar {
+    width: 50%;
+    font-size: 16px;
+}

@@ -131,7 +131,7 @@ jobs:
         working-directory: ./apps
       
       - name: Rename APK
-        run: mv ./apps/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk ./Auride.apk
+        run: mv ./apps/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk ./auride-android-universal.apk
       
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
@@ -211,7 +211,7 @@ jobs:
         working-directory: ./apps
       
       - name: Rename AAB
-        run: mv ./apps/src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab ./Auride-Google_Play.aab
+        run: mv ./apps/src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab ./auride-google_play-universal.aab
       
       - name: Upload Android AAB
         uses: actions/upload-artifact@v4
@@ -271,8 +271,8 @@ jobs:
             throw "NSIS installer not found!"
           }
 
-          Move-Item -LiteralPath $msi.FullName -Destination "./apps/src-tauri/target/release/bundle/msi/Auride-Setup.msi" -Force
-          Move-Item -LiteralPath $nsis.FullName -Destination "./apps/src-tauri/target/release/bundle/nsis/Auride-Setup.exe" -Force
+          Move-Item -LiteralPath $msi.FullName -Destination "./apps/src-tauri/target/release/bundle/msi/auride-windows-x86_64.msi" -Force
+          Move-Item -LiteralPath $nsis.FullName -Destination "./apps/src-tauri/target/release/bundle/nsis/auride-windows-x86_64.exe" -Force
 
       
       - name: Upload Windows MSI
@@ -331,9 +331,9 @@ jobs:
       - name: Rename Linux Builds
         run: |
           set -euo pipefail
-          mv ./apps/src-tauri/target/release/bundle/deb/*.deb ./apps/src-tauri/target/release/bundle/deb/Auride.deb
-          mv ./apps/src-tauri/target/release/bundle/appimage/*.AppImage ./apps/src-tauri/target/release/bundle/appimage/Auride.AppImage
-          mv ./apps/src-tauri/target/release/bundle/rpm/*.rpm ./apps/src-tauri/target/release/bundle/rpm/Auride.rpm
+          mv ./apps/src-tauri/target/release/bundle/deb/*.deb ./apps/src-tauri/target/release/bundle/deb/auride-debian-x86_64.deb
+          mv ./apps/src-tauri/target/release/bundle/appimage/*.AppImage ./apps/src-tauri/target/release/bundle/appimage/auride-linux-x86_64.AppImage
+          mv ./apps/src-tauri/target/release/bundle/rpm/*.rpm ./apps/src-tauri/target/release/bundle/rpm/auride-fedora-x86_64.rpm
       
       - name: Upload Linux DEB
         uses: actions/upload-artifact@v4
@@ -393,7 +393,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mv ./apps/src-tauri/target/release/bundle/dmg/*.dmg ./apps/src-tauri/target/release/bundle/dmg/Auride.dmg
+          mv ./apps/src-tauri/target/release/bundle/dmg/*.dmg ./apps/src-tauri/target/release/bundle/dmg/auride-macos-arm64.dmg
       
       - name: Upload macOS
         uses: actions/upload-artifact@v4

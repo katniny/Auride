@@ -40,7 +40,16 @@ export default async function notificationsPage() {
         console.log(notifications);
         const fragment = document.createDocumentFragment();
 
-        const notificationEntries = Object.entries(notifications).filter(([key]) => key !== "unread");
+        const notificationEntries = Object.entries(notifications ?? {}).filter(([key, value]) => key !== "unread" && value != null);
+        console.log(notificationEntries);
+        if (notificationEntries.length === 0 || !notificationEntries.length) {
+            const noNotificationsNotice = document.createElement("div");
+            noNotificationsNotice.innerHTML = `
+                <h2>${faIcon("solid", "bell-slash").outerHTML} No notifications yet!</h2>
+                <p class="description">Try interacting with other people on Auride!</p>
+            `;
+            fragment.appendChild(noNotificationsNotice);
+        }
 
         // do we have enough notifications to load again?
         if (notificationEntries.length < 16)
@@ -58,19 +67,19 @@ export default async function notificationsPage() {
                 let typeText = null;
                 switch (data.type) {
                     case "Reply":
-                        typeText = `<span class="icon reply">${faIcon("solid", "comment").outerHTML}</span> ${format(userData.display)} replied to your note!`;
+                        typeText = `<span class="icon reply">${faIcon("solid", "comment").outerHTML}</span> ${format(userData?.display)} replied to your note!`;
                         break;
                     case "Love":
-                        typeText = `<span class="icon love">${faIcon("solid", "heart").outerHTML}</span> ${format(userData.display)} loved your note!`;
+                        typeText = `<span class="icon love">${faIcon("solid", "heart").outerHTML}</span> ${format(userData?.display)} loved your note!`;
                         break;
                     case "Renote":
-                        typeText = `<span class="icon renote">${faIcon("solid", "retweet").outerHTML}</span> ${format(userData.display)} renoted your note!`;
+                        typeText = `<span class="icon renote">${faIcon("solid", "retweet").outerHTML}</span> ${format(userData?.display)} renoted your note!`;
                         break;
                     case "Mention":
-                        typeText = `<span class="icon mention">${faIcon("solid", "at").outerHTML}</span> ${format(userData.display)} mentioned you!`;
+                        typeText = `<span class="icon mention">${faIcon("solid", "at").outerHTML}</span> ${format(userData?.display)} mentioned you!`;
                         break;
                     case "Follow":
-                        typeText = `<span class="icon follow">${faIcon("solid", "user-plus").outerHTML}</span> ${format(userData.display)} followed you!`;
+                        typeText = `<span class="icon follow">${faIcon("solid", "user-plus").outerHTML}</span> ${format(userData?.display)} followed you!`;
                         break;
                 }
 
@@ -88,7 +97,7 @@ export default async function notificationsPage() {
                 notificationDiv.id = key;
 
                 // create pfp
-                const senderPfp = await storageLink(`images/pfp/${userData.uid}/${userData.pfp}`);
+                const senderPfp = await storageLink(`images/pfp/${userData?.uid}/${userData?.pfp}`);
                 const senderImgPfp = document.createElement("img");
                 senderImgPfp.src = senderPfp;
                 senderImgPfp.draggable = false;
@@ -116,7 +125,7 @@ export default async function notificationsPage() {
                     notificationDiv.onclick = () => { navigate(`/note/${noteData.id}`); }
                 else
                     // assume its just the user
-                    notificationDiv.onclick = () => { navigate(`/u/${userData.username}`); }
+                    notificationDiv.onclick = () => { navigate(`/u/${userData?.username}`); }
 
                 // append notification div
                 notificationDiv.append(senderImgPfp, content);
