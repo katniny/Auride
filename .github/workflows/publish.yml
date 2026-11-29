@@ -137,7 +137,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auride-android-apk
-          path: ./Auride.apk
+          path: ./auride-android-universal.apk
   
   build-android-aab:
     name: Build Android AAB
@@ -217,7 +217,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auride-android-aab
-          path: ./Auride-Google_Play.aab
+          path: ./auride-google_play-universal.aab
   
   build-windows-intel:
     name: Build Windows (x86_64)
@@ -339,21 +339,21 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auride-linux-intel-debian
-          path: ./apps/src-tauri/target/release/bundle/deb/Auride.deb
+          path: ./apps/src-tauri/target/release/bundle/deb/auride-debian-x86_64.deb
           if-no-files-found: error
       
       - name: Upload Linux AppImage
         uses: actions/upload-artifact@v4
         with:
           name: auride-linux-intel-appimage
-          path: ./apps/src-tauri/target/release/bundle/appimage/Auride.AppImage
+          path: ./apps/src-tauri/target/release/bundle/appimage/auride-linux-x86_64.AppImage
           if-no-files-found: error
       
       - name: Upload Linux RPM
         uses: actions/upload-artifact@v4
         with:
           name: auride-linux-intel-fedora
-          path: ./apps/src-tauri/target/release/bundle/rpm/Auride.rpm
+          path: ./apps/src-tauri/target/release/bundle/rpm/auride-fedora-x86_64.rpm
           if-no-files-found: error
   
   build-macos-arm:
