@@ -383,7 +383,7 @@ jobs:
           manifest-path: apps/xyz.auride.xyz.yml
           bundle: Auride.flatpak
           artifact-name: auride-flatpak
-          cache: true
+          cache: false
           verbose: true
 
   build-macos-arm:
