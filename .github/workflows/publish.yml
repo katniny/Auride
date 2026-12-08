@@ -355,7 +355,33 @@ jobs:
           name: auride-linux-intel-fedora
           path: ./apps/src-tauri/target/release/bundle/rpm/auride-fedora-x86_64.rpm
           if-no-files-found: error
-  
+
+  build-flatpak-universal:
+    name: Build Flatpak (x86_64/ARM64)
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/rewrite'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: auride-debian-x86_64
+          path: ./release-assets
+
+      - name: Build Flatpak
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: flatpak/xyz.auride.xyz.yml
+          bundle: Auride.flatpak
+          artifact-name: auride-flatpak
+          cache: true
+          verbose: true
+
   build-macos-arm:
     name: Build macOS (ARM64)
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/rewrite'
@@ -410,6 +436,7 @@ jobs:
       - build-linux-intel
       - build-macos-arm
       - build-android-aab
+      - build-flatpak-universal
     runs-on: ubuntu-latest
     permissions:
       contents: write

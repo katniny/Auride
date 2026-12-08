@@ -1,4 +1,3 @@
-
 id: xyz.auride.xyz
 
 runtime: org.gnome.Platform
@@ -32,11 +31,7 @@ modules:
 
     sources:
       - type: file
-        url: https://github.com/katniny/Auride/releases/download/canary/auride-debian-x86_64.deb
-        sha256: 5a8d3b46b7ee52d786a3df46dce493b47fa2a8c64dfcfdf29635d2b27761f580
+        path: auride-debian-x86_64.deb
         dest-filename: auride.deb
-        only-arches:
-          - x86_64
-
       - type: file
         path: xyz.auride.xyz.metainfo.xml
