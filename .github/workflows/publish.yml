@@ -358,6 +358,7 @@ jobs:
 
   build-flatpak-universal:
     name: Build Flatpak (x86_64/ARM64)
+    needs: build-linux-intel
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/rewrite'
     runs-on: ubuntu-latest
     container:
@@ -370,7 +371,7 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: auride-debian-x86_64
+          name: auride-linux-intel-debian
           path: ./release-assets
 
       - name: Build Flatpak
