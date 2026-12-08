@@ -377,7 +377,7 @@ jobs:
       - name: Build Flatpak
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: flatpak/xyz.auride.xyz.yml
+          manifest-path: apps/xyz.auride.xyz.yml
           bundle: Auride.flatpak
           artifact-name: auride-flatpak
           cache: true
