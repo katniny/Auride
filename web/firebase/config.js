@@ -2,6 +2,7 @@ import firebase from "firebase/compat/app";
 import "firebase/compat/auth";
 import "firebase/compat/database";
 import "firebase/compat/storage";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence } from "firebase/auth";
 
 // firebase config
 const firebaseConfig = {
@@ -18,7 +19,10 @@ const firebaseConfig = {
 const app = firebase.initializeApp(firebaseConfig);
 
 // export functions we need
-const auth = firebase.auth();
+const auth = initializeAuth(app, { persistence: [
+    indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence ], 
+    popupRedirectResolver: undefined 
+});
 const db = firebase.database();
 const storage = firebase.storage();
 

@@ -4,7 +4,7 @@ import { currentUserData } from "../../users/current.js";
 import { navigate } from "../../router.js";
 import { showResetPasswordPopup } from "../../ui/modals/resetPassword.js";
 import { isSignedIn } from "../../methods/auth/isSignedIn.js";
-import { auth } from "../../firebase/config.js";
+import { signOut } from "firebase/auth"; 
 
 export default async function aboutPage() {
     document.title = "Signing Out... | Auride";
@@ -22,7 +22,7 @@ export default async function aboutPage() {
     }
 
     try {
-        await auth.signOut();
+        await signOut();
         window.location.replace("/home");
     } catch (error) {
         console.error(error.message);

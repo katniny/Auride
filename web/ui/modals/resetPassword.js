@@ -1,4 +1,4 @@
-import { auth } from "../../firebase/config.js";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { faIcon } from "../../utils/faIcon.js";
 
 export function showResetPasswordPopup() {
@@ -57,7 +57,7 @@ export function showResetPasswordPopup() {
             isWorking = false;
             return;
         }
-        auth.sendPasswordResetEmail(emailInput.value)
+        sendPasswordResetEmail(emailInput.value)
             .then(() => {
                 showError("Password reset email sent! Check your inbox.", "success");
             }).catch((err) => {

@@ -1,4 +1,4 @@
-import { auth } from "../../firebase/config.js";
+import { signInWithCustomToken } from "firebase/auth";
 import { apiFetch } from "../../main.js";
 import { navigate } from "../../router.js";
 import { getToken } from "../getToken.js";
@@ -37,7 +37,7 @@ export async function registerUser(email, password) {
     const data = await res.json();
     console.log(data);
     console.log(data.success);
-    auth.signInWithCustomToken(data.success).then(() => {
+    signInWithCustomToken(data.success).then(() => {
         window.location.replace("/auth/name"); // make sure we refresh so user data refreshes as well
     });
     return await data?.returnedStatus;

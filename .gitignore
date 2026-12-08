@@ -43,3 +43,5 @@ server/auride/fakePaths.json
 
 # ignore builds to app
 apps/src
+apps/.flatpak-builder
+apps/build-dir

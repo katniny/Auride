@@ -1,0 +1,42 @@
+
+id: xyz.auride.xyz
+
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+
+command: tauri-app
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=ipc
+  - --share=network
+
+modules:
+  - name: auride
+    buildsystem: simple
+
+    build-commands:
+      - mkdir -p deb-extract
+      - bsdtar --to-stdout -xf auride.deb 'data.tar.*' | bsdtar -xf - -C deb-extract
+      - install -Dm755 deb-extract/usr/bin/auride /app/bin/tauri-app
+      - sed -i 's/^Exec=auride$/Exec=tauri-app/' deb-extract/usr/share/applications/Auride.desktop
+      - sed -i 's/^Icon=auride$/Icon=xyz.auride.xyz/' deb-extract/usr/share/applications/Auride.desktop
+      - install -Dm644 deb-extract/usr/share/applications/Auride.desktop /app/share/applications/xyz.auride.xyz.desktop
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/128x128/apps/auride.png /app/share/icons/hicolor/128x128/apps/xyz.auride.xyz.png
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/32x32/apps/auride.png /app/share/icons/hicolor/32x32/apps/xyz.auride.xyz.png
+      - install -Dm644 deb-extract/usr/share/icons/hicolor/256x256@2/apps/auride.png /app/share/icons/hicolor/512x512/apps/xyz.auride.xyz.png
+      - install -Dm644 xyz.auride.xyz.metainfo.xml /app/share/metainfo/xyz.auride.xyz.metainfo.xml
+
+    sources:
+      - type: file
+        url: https://github.com/katniny/Auride/releases/download/canary/auride-debian-x86_64.deb
+        sha256: 5a8d3b46b7ee52d786a3df46dce493b47fa2a8c64dfcfdf29635d2b27761f580
+        dest-filename: auride.deb
+        only-arches:
+          - x86_64
+
+      - type: file
+        path: xyz.auride.xyz.metainfo.xml

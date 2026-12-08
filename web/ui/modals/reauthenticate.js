@@ -1,5 +1,6 @@
 import { firebase, auth } from "../../firebase/config.js";
 import { faIcon } from "../../utils/faIcon.js";
+import { EmailAuthProvider } from "firebase/auth";
 
 export function reauthPopup() {
     return new Promise((resolve, reject) => {
@@ -74,7 +75,7 @@ export function reauthPopup() {
                 // get email & password and try to reauth
                 const emailInput = modal.querySelector("#emailReauth");
                 const passwordInput = modal.querySelector("#passwordReauth");
-                const credential = firebase.auth.EmailAuthProvider.credential(emailInput.value, passwordInput.value);
+                const credential = EmailAuthProvider.credential(emailInput.value, passwordInput.value);
                 await currentUser.reauthenticateWithCredential(credential);
                 closeReauthPopup();
                 resolve(true);

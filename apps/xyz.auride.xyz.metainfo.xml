@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+    <id>xyz.auride.xyz</id>
+    <icon type="stock">xyz.auride.xyz</icon>
+    <launchable type="desktop-id">xyz.auride.xyz.desktop</launchable>
+    <name>Auride</name>
+    <developer id="io.github.katniny.auride">
+        <name>katniny</name>
+    </developer>
+    <content_rating type="oars-1.1">
+    </content_rating>
+    <categories>
+        <category>Network</category>
+    </categories>
+    <branding>
+        <color type="primary" scheme_preference="light">#e1788a</color>
+        <color type="primary" scheme_preference="dark">#ef97be</color>
+    </branding>
+    <recommends>
+        <display_length compare="ge">360</display_length>
+    </recommends>
+    <summary>A safe place for everyone.</summary>
+
+    <metadata_license>MIT</metadata_license>
+    <project_license>GNU AGPL v3.0</project_license>
+    <url type="homepage">https://auride.xyz</url>
+
+    <supports>
+        <control>pointing</control>
+        <control>keyboard</control>
+        <control>touch</control>
+    </supports>
+
+    <description>
+        <p>
+            Your Description
+        </p>
+    </description>
+    <screenshots>
+        <screenshot type="default">
+            <image>https://auride.xyz/assets/posts-IXo-TYAd.png</image>
+            <caption>Notes on the home page (Dark Mode).</caption>
+        </screenshot>
+        <screenshot type="default">
+            <image>https://auride.xyz/assets/flagging-ewFUfteO.png</image>
+            <caption>Flagging options available when creating a Note (Dark Mode).</caption>
+        </screenshot>
+        <screenshot type="default">
+            <image>https://auride.xyz/assets/themes-ZqhucZ_x.png</image>
+            <caption>Showing multiple Theme options on the home page.</caption>
+        </screenshot>
+        <screenshot type="default">
+            <image>https://auride.xyz/assets/music-Bqar7HFB.png</image>
+            <caption>Showing Spotify music available when creating a Note (Dark Mode).</caption>
+        </screenshot>
+    </screenshots>
+    <releases>
+        <release version="2026.11.28-beta" date="2026-11-28" >
+            <description>
+            <ul>
+                <li>Fixed notes not loading if there's malformed user data</li>
+            </ul>
+            </description>
+        </release>
+    </releases>
+    <update_contact>support@auride.xyz</update_contact>
+
+</component>

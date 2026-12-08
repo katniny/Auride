@@ -73,7 +73,9 @@ function createMethod(method) {
                 await handler(req, res, ctx);
             } catch (err) {
                 console.error(err);
-                res.status(500).json({ error: "Internal error." });
+                if (res.headersSent)
+                    return;
+                return res.status(500).json({ error: "Internal error." });
             }
         });
     };

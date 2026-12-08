@@ -1,5 +1,6 @@
-import { auth } from "../../firebase/config";
+import { signInWithEmailAndPassword  } from "firebase/auth";
 import { navigate } from "../../router.js";
+import { auth } from "../../firebase/config.js";
 
 export async function loginToAcc(email, password) {
     // ensure the email and password are there
@@ -8,7 +9,7 @@ export async function loginToAcc(email, password) {
 
     // then, attempt to login
     try {
-        const userCredential = await auth.signInWithEmailAndPassword(email, password);
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
         
         // navigate to home & reload the page
         navigate("/home");
