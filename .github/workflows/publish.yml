@@ -374,6 +374,9 @@ jobs:
           name: auride-linux-intel-debian
           path: ./release-assets
 
+      - name: Prepare Debian package
+        run: cp ./release-assets/auride-debian-x86_64.deb ./apps/auride-debian-x86_64.deb
+
       - name: Build Flatpak
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
