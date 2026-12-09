@@ -7,6 +7,10 @@ This is a Canary build generated automagically. Canary builds are built whenever
 
 You can also use Auride online at https://auride.xyz.
 
+## Package Managers
+Auride is now available as an `dnf` repo for Fedora, with `apt` and Flatpak coming soon.
+- Fedora: `sudo dnf config-manager addrepo --from-repofile='https://repos.auride.xyz/fedora/auride.repo' && sudo dnf install auride`
+
 ## System Requirements
 - Windows 10 1803 or later:
     - CPU: x86_64 only, ARM64 coming soon

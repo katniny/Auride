@@ -1,0 +1,7 @@
+[auride]
+name=Auride RPM Repository
+baseurl=https://repos.auride.xyz/fedora/
+enabled=1
+gpgcheck=1
+gpgkey=https://repos.auride.xyz/fedora/RPM-GPG-KEY-AURIDE
+repo_gpgcheck=0

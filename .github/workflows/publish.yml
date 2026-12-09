@@ -385,6 +385,58 @@ jobs:
           artifact-name: auride-flatpak
           cache: false
           verbose: true
+  
+  publish-linux-repos:
+    name: Publish Linux Repositories
+    needs:
+      - build-linux-intel
+      - build-flatpak-universal
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/rewrite'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download RPM
+        uses: actions/download-artifact@v4
+        with:
+          name: auride-linux-intel-fedora
+          path: ./repos/fedora
+      
+      - name: Install repository tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y createrepo-c rpm gnupg
+      
+      - name: Sign RPM
+        env:
+          RPM_SIGNING_PRIVATE_KEY: ${{ secrets.RPM_SIGNING_PRIVATE_KEY }}
+          RPM_GPG_NAME: ${{ secrets.RPM_GPG_NAME }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$RPM_SIGNING_PRIVATE_KEY" | gpg --batch --import
+          echo "%_gpg_name $RPM_GPG_NAME" > ~/.rpmmacros
+          rpmsign --addsign ./repos/fedora/*.rpm
+          sudo rpm --import ./repos/fedora/RPM-GPG-KEY-AURIDE
+          rpmkeys --checksig ./repos/fedora/*.rpm
+      
+      - name: Prepare repository
+        run: |
+          set -euo pipefail
+          createrepo_c --checksum sha256 ./repos/fedora
+      
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'workflow_dispatch'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./repos --project-name=auride-repos
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
   build-macos-arm:
     name: Build macOS (ARM64)
