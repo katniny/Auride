@@ -415,11 +415,17 @@ jobs:
       - name: Sign RPM
         env:
           RPM_SIGNING_PRIVATE_KEY: ${{ secrets.RPM_SIGNING_PRIVATE_KEY }}
+          RPM_SIGNING_PASSPHRASE: ${{ secrets.RPM_SIGNING_PASSPHRASE }}
           RPM_GPG_NAME: ${{ secrets.RPM_GPG_NAME }}
         run: |
           set -euo pipefail
           printf '%s' "$RPM_SIGNING_PRIVATE_KEY" | gpg --batch --import
           echo "%_gpg_name $RPM_GPG_NAME" > ~/.rpmmacros
+          PASSPHRASE_FILE="$RUNNER_TEMP/rpm-signing-passphrase"
+          printf '%s' "$RPM_SIGNING_PASSPHRASE" > "$PASSPHRASE_FILE"
+          chmod 600 "$PASSPHRASE_FILE"
+          trap 'rm -f "$PASSPHRASE_FILE"' EXIT
+          echo "%_gpg_sign_cmd_extra_args --batch --pinentry-mode loopback --passphrase-file $PASSPHRASE_FILE" >> ~/.rpmmacros
           rpmsign --addsign ./repos/fedora/*.rpm
           sudo rpm --import ./repos/fedora/RPM-GPG-KEY-AURIDE
           rpmkeys --checksig ./repos/fedora/*.rpm
