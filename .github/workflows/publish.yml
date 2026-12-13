@@ -436,7 +436,7 @@ jobs:
           createrepo_c --checksum sha256 ./repos/fedora
       
       - name: Deploy to Cloudflare Pages
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/rewrite'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
